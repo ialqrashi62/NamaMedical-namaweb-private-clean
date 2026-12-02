@@ -256,6 +256,10 @@
   var newBtn = $('pl-new'); if (newBtn) newBtn.addEventListener('click', function () { showForm(null); });
   var refBtn = $('pl-refresh'); if (refBtn) refBtn.addEventListener('click', load);
   document.addEventListener('sa-tab', function (ev) {
+    // The platform routes only exist when SUPER_ADMIN_ENABLED=true. The
+    // control-centre page already says the feature is off; loading anyway
+    // would fire a 404 and look like a second, unrelated failure.
+    if (window.__saDisabled) return;
     if (ev.detail && ev.detail.tab === 'plans' && !loadedOnce) { loadedOnce = true; load(); }
   });
 

@@ -1,7 +1,7 @@
 'use strict';
 // Clinical Form Builder v1 — generates SOAP, H&P, discharge, MAR, lab, admit forms.
 
-const escapeHTML = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+// escapeHTML is provided by js/global-utils.js as window.escapeHTML.
 
 const FORM_SCHEMAS = {
   soap: {
@@ -95,7 +95,7 @@ const ClinicalFormBuilder = {
     }));
     const patientHtml = patient ? `
       <div class="mb-3 bg-sky-50 rounded p-2 text-sm">
-        <strong>${escapeHTML(patient.name)}</strong> · ${escapeHTML(patient.mrn)} · ${escapeHTML(patient.sex || '')} · ${escapeHTML(patient.dob || '')}
+        <strong>${window.escapeHTML(patient.name)}</strong> · ${window.escapeHTML(patient.mrn)} · ${window.escapeHTML(patient.sex || '')} · ${window.escapeHTML(patient.dob || '')}
       </div>
     ` : '';
     Modal.open({

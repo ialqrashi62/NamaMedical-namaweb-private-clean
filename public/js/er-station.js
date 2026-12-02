@@ -12,8 +12,8 @@ const ERStation = {
   <header class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-slate-800">${tr('Emergency Command Center', 'مركز قيادة الطوارئ')}</h1>
     <div class="flex gap-2">
-      <button onclick="ERStation.openTriage()" class="stitch-btn-primary px-4 py-2 bg-red-600 text-white rounded-lg shadow-sm hover:bg-red-700"<button aria-label="${tr('Start Triage', 'بدء الفرز')}" type="button" onclick="ERStation.openTriage()" class="stitch-btn-primary px-4 py-2 bg-red-600 text-white rounded-lg shadow-sm hover:bg-red-700">${tr('Start Triage', 'بدء الفرز')}</button>
-      <button onclick="ERStation.openDisposition()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100"<button aria-label="${tr('Disposition', 'القرار')}" type="button" onclick="ERStation.openDisposition()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('Disposition', 'القرار')}</button>
+      <button aria-label="${tr('Start Triage', 'بدء الفرز')}" type="button" onclick="ERStation.openTriage()" class="stitch-btn-primary px-4 py-2 bg-red-600 text-white rounded-lg shadow-sm hover:bg-red-700">${tr('Start Triage', 'بدء الفرز')}</button>
+      <button aria-label="${tr('Disposition', 'القرار')}" type="button" onclick="ERStation.openDisposition()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('Disposition', 'القرار')}</button>
     </div>
   </header>
   <div class="grid grid-cols-12 gap-6">
@@ -38,9 +38,9 @@ const ERStation = {
     <div class="col-span-6 space-y-6">
       <div class="stitch-card p-6 bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px]">
         <div class="flex border-b border-slate-200 mb-6">
-          <button class="px-4 py-2 border-b-2 border-red-600 text-red-600 font-medium"<button aria-label="${tr('Triage / Workup', 'الفرز / التشخيص')}" type="button" class="px-4 py-2 border-b-2 border-red-600 text-red-600 font-medium">${tr('Triage / Workup', 'الفرز / التشخيص')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Treatment', 'العلاج')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Treatment', 'العلاج')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Disposition', 'القرار')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Disposition', 'القرار')}</button>
+          <button aria-label="${tr('Triage / Workup', 'الفرز / التشخيص')}" type="button" class="px-4 py-2 border-b-2 border-red-600 text-red-600 font-medium">${tr('Triage / Workup', 'الفرز / التشخيص')}</button>
+          <button aria-label="${tr('Treatment', 'العلاج')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Treatment', 'العلاج')}</button>
+          <button aria-label="${tr('Disposition', 'القرار')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Disposition', 'القرار')}</button>
         </div>
         <div id="er-workspace" class="space-y-4">
           <div class="p-8 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl">${tr('No active patient. Start Triage to begin.', 'لا يوجد مريض نشط. ابدأ الفرز للبدء.')}</div>

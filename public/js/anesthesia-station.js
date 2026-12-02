@@ -12,8 +12,8 @@ const AnesthesiaStation = {
   <header class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-slate-800">${tr('Anesthesia Command Center', 'مركز قيادة التخدير')}</h1>
     <div class="flex gap-2">
-      <button onclick="AnesthesiaStation.openPreOp()" class="stitch-btn-primary px-4 py-2 bg-purple-700 text-white rounded-lg shadow-sm hover:bg-purple-800"<button aria-label="${tr('Pre-Op Assessment', 'تقييم ما قبل')}" type="button" onclick="AnesthesiaStation.openPreOp()" class="stitch-btn-primary px-4 py-2 bg-purple-700 text-white rounded-lg shadow-sm hover:bg-purple-800">${tr('Pre-Op Assessment', 'تقييم ما قبل')}</button>
-      <button onclick="AnesthesiaStation.openPACUHandoff()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100"<button aria-label="${tr('PACU Handoff', 'تسليم PACU')}" type="button" onclick="AnesthesiaStation.openPACUHandoff()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('PACU Handoff', 'تسليم PACU')}</button>
+      <button aria-label="${tr('Pre-Op Assessment', 'تقييم ما قبل')}" type="button" onclick="AnesthesiaStation.openPreOp()" class="stitch-btn-primary px-4 py-2 bg-purple-700 text-white rounded-lg shadow-sm hover:bg-purple-800">${tr('Pre-Op Assessment', 'تقييم ما قبل')}</button>
+      <button aria-label="${tr('PACU Handoff', 'تسليم PACU')}" type="button" onclick="AnesthesiaStation.openPACUHandoff()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('PACU Handoff', 'تسليم PACU')}</button>
     </div>
   </header>
   <div class="grid grid-cols-12 gap-6">
@@ -35,9 +35,9 @@ const AnesthesiaStation = {
     <div class="col-span-6 space-y-6">
       <div class="stitch-card p-6 bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px]">
         <div class="flex border-b border-slate-200 mb-6">
-          <button class="px-4 py-2 border-b-2 border-purple-700 text-purple-700 font-medium"<button aria-label="${tr('Intra-Op Chart', 'سجل العملية')}" type="button" class="px-4 py-2 border-b-2 border-purple-700 text-purple-700 font-medium">${tr('Intra-Op Chart', 'سجل العملية')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Pre-Op', 'قبل العملية')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Pre-Op', 'قبل العملية')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Drugs', 'الأدوية')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Drugs', 'الأدوية')}</button>
+          <button aria-label="${tr('Intra-Op Chart', 'سجل العملية')}" type="button" class="px-4 py-2 border-b-2 border-purple-700 text-purple-700 font-medium">${tr('Intra-Op Chart', 'سجل العملية')}</button>
+          <button aria-label="${tr('Pre-Op', 'قبل العملية')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Pre-Op', 'قبل العملية')}</button>
+          <button aria-label="${tr('Drugs', 'الأدوية')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Drugs', 'الأدوية')}</button>
         </div>
         <div id="anesthesia-workspace" class="space-y-4">
           <div class="p-8 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl">${tr('No active case. Open Pre-Op Assessment to begin.', 'لا توجد حالة نشطة. افتح تقييم ما قبل للبدء.')}</div>

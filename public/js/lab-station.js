@@ -12,8 +12,8 @@ const LabStation = {
   <header class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-slate-800">${tr('Lab Command Center', 'مركز قيادة المختبر')}</h1>
     <div class="flex gap-2">
-      <button onclick="LabStation.openResultEntry()" class="stitch-btn-primary px-4 py-2 bg-teal-700 text-white rounded-lg shadow-sm hover:bg-teal-800"<button aria-label="${tr('Enter Result', 'إدخال نتيجة')}" type="button" onclick="LabStation.openResultEntry()" class="stitch-btn-primary px-4 py-2 bg-teal-700 text-white rounded-lg shadow-sm hover:bg-teal-800">${tr('Enter Result', 'إدخال نتيجة')}</button>
-      <button onclick="LabStation.openCriticalValues()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100"<button aria-label="${tr('Critical Values', 'القيم الحرجة')}" type="button" onclick="LabStation.openCriticalValues()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('Critical Values', 'القيم الحرجة')}</button>
+      <button aria-label="${tr('Enter Result', 'إدخال نتيجة')}" type="button" onclick="LabStation.openResultEntry()" class="stitch-btn-primary px-4 py-2 bg-teal-700 text-white rounded-lg shadow-sm hover:bg-teal-800">${tr('Enter Result', 'إدخال نتيجة')}</button>
+      <button aria-label="${tr('Critical Values', 'القيم الحرجة')}" type="button" onclick="LabStation.openCriticalValues()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('Critical Values', 'القيم الحرجة')}</button>
     </div>
   </header>
   <div class="grid grid-cols-12 gap-6">
@@ -35,9 +35,9 @@ const LabStation = {
     <div class="col-span-6 space-y-6">
       <div class="stitch-card p-6 bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px]">
         <div class="flex border-b border-slate-200 mb-6">
-          <button class="px-4 py-2 border-b-2 border-teal-700 text-teal-700 font-medium"<button aria-label="${tr('Result Entry', 'إدخال النتائج')}" type="button" class="px-4 py-2 border-b-2 border-teal-700 text-teal-700 font-medium">${tr('Result Entry', 'إدخال النتائج')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Validation', 'اعتماد')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Validation', 'اعتماد')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('QC', 'مراقبة الجودة')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('QC', 'مراقبة الجودة')}</button>
+          <button aria-label="${tr('Result Entry', 'إدخال النتائج')}" type="button" class="px-4 py-2 border-b-2 border-teal-700 text-teal-700 font-medium">${tr('Result Entry', 'إدخال النتائج')}</button>
+          <button aria-label="${tr('Validation', 'اعتماد')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Validation', 'اعتماد')}</button>
+          <button aria-label="${tr('QC', 'مراقبة الجودة')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('QC', 'مراقبة الجودة')}</button>
         </div>
         <div id="lab-workspace" class="space-y-4">
           <div class="p-8 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl">${tr('No active specimen. Open Result Entry to begin.', 'لا توجد عينة نشطة. افتح إدخال النتائج للبدء.')}</div>

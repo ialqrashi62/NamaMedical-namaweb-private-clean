@@ -2,10 +2,10 @@
 // Enhanced Modal Framework v2 — Modal.open, Modal.confirm, Modal.toast, Modal.close,
 // Modal.list, Modal.asyncJob. AR/EN + RTL + focus trap + scroll lock.
 
-const escapeHTML = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const getLang = () => (document.documentElement && document.documentElement.lang) || 'en-US';
+// escapeHTML is provided by js/global-utils.js as window.escapeHTML.
+var getLang = () => (document.documentElement && document.documentElement.lang) || 'en-US';
 
-const Modal = (() => {
+var Modal = (() => {
   let backFocus = null;
   const root = () => (document.getElementById('modal-root') || ensureRoot());
 
@@ -41,16 +41,16 @@ const Modal = (() => {
       const required = f.required ? ' <span class="text-rose-500">*</span>' : '';
       const req = f.required ? 'required' : '';
       if (f.type === 'textarea') {
-        return `<div class="mb-3"><label class="block text-sm font-medium text-slate-700 mb-1">${escapeHTML(f.label)}${required}</label><textarea data-field="${escapeHTML(f.name)}" rows="${f.rows || 3}" placeholder="${escapeHTML(f.placeholder || '')}" class="w-full border border-slate-300 rounded p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500" ${req}>${escapeHTML(f.value || '')}</textarea></div>`;
+        return `<div class="mb-3"><label class="block text-sm font-medium text-slate-700 mb-1">${window.escapeHTML(f.label)}${required}</label><textarea data-field="${window.escapeHTML(f.name)}" rows="${f.rows || 3}" placeholder="${window.escapeHTML(f.placeholder || '')}" class="w-full border border-slate-300 rounded p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500" ${req}>${window.escapeHTML(f.value || '')}</textarea></div>`;
       }
       if (f.type === 'select') {
-        const opts = (f.options || []).map((o) => `<option value="${escapeHTML(o.value)}" ${o.value === f.value ? 'selected' : ''}>${escapeHTML(o.label)}</option>`).join('');
-        return `<div class="mb-3"><label class="block text-sm font-medium text-slate-700 mb-1">${escapeHTML(f.label)}${required}</label><select data-field="${escapeHTML(f.name)}" class="w-full border border-slate-300 rounded p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500" ${req}>${opts}</select></div>`;
+        const opts = (f.options || []).map((o) => `<option value="${window.escapeHTML(o.value)}" ${o.value === f.value ? 'selected' : ''}>${window.escapeHTML(o.label)}</option>`).join('');
+        return `<div class="mb-3"><label class="block text-sm font-medium text-slate-700 mb-1">${window.escapeHTML(f.label)}${required}</label><select data-field="${window.escapeHTML(f.name)}" class="w-full border border-slate-300 rounded p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500" ${req}>${opts}</select></div>`;
       }
       if (f.type === 'checkbox') {
-        return `<div class="mb-3"><label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" data-field="${escapeHTML(f.name)}" ${f.value ? 'checked' : ''} class="rounded" />${escapeHTML(f.label)}</label></div>`;
+        return `<div class="mb-3"><label class="flex items-center gap-2 text-sm text-slate-700"><input type="checkbox" data-field="${window.escapeHTML(f.name)}" ${f.value ? 'checked' : ''} class="rounded" />${window.escapeHTML(f.label)}</label></div>`;
       }
-      return `<div class="mb-3"><label class="block text-sm font-medium text-slate-700 mb-1">${escapeHTML(f.label)}${required}</label><input type="${escapeHTML(f.type || 'text')}" data-field="${escapeHTML(f.name)}" value="${escapeHTML(f.value || '')}" placeholder="${escapeHTML(f.placeholder || '')}" class="w-full border border-slate-300 rounded p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500" ${req} /></div>`;
+      return `<div class="mb-3"><label class="block text-sm font-medium text-slate-700 mb-1">${window.escapeHTML(f.label)}${required}</label><input type="${window.escapeHTML(f.type || 'text')}" data-field="${window.escapeHTML(f.name)}" value="${window.escapeHTML(f.value || '')}" placeholder="${window.escapeHTML(f.placeholder || '')}" class="w-full border border-slate-300 rounded p-2 text-sm focus:ring-2 focus:ring-sky-500 focus:border-sky-500" ${req} /></div>`;
     }).join('');
   }
 
@@ -88,7 +88,7 @@ const Modal = (() => {
     wrap.innerHTML = `
       <div class="bg-white rounded-lg shadow-2xl w-full ${width} max-h-[90vh] overflow-y-auto">
         <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200">
-          <h3 id="modal-title" class="text-lg font-semibold text-slate-900">${escapeHTML(title)}</h3>
+          <h3 id="modal-title" class="text-lg font-semibold text-slate-900">${window.escapeHTML(title)}</h3>
           <button data-action="cancel" aria-label="Close" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">×</button>
         </div>
         <div class="px-5 py-4">
@@ -97,8 +97,8 @@ const Modal = (() => {
         </div>
         <div class="px-5 pb-4">
           <div class="flex items-center justify-${rtl ? 'start' : 'end'} gap-2">
-            <button data-action="cancel" class="px-4 py-2 text-sm rounded border border-slate-300 text-slate-700 hover:bg-slate-50">${escapeHTML(secondaryLabel)}</button>
-            ${hidePrimary ? '' : `<button data-action="confirm" class="px-4 py-2 text-sm rounded text-white ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-sky-600 hover:bg-sky-700'}">${escapeHTML(primaryLabel)}</button>`}
+            <button data-action="cancel" class="px-4 py-2 text-sm rounded border border-slate-300 text-slate-700 hover:bg-slate-50">${window.escapeHTML(secondaryLabel)}</button>
+            ${hidePrimary ? '' : `<button data-action="confirm" class="px-4 py-2 text-sm rounded text-white ${danger ? 'bg-rose-600 hover:bg-rose-700' : 'bg-sky-600 hover:bg-sky-700'}">${window.escapeHTML(primaryLabel)}</button>`}
           </div>
         </div>
       </div>
@@ -145,7 +145,7 @@ const Modal = (() => {
     return new Promise((resolve) => {
       open({
         title: opts.title || 'Confirm',
-        body: `<p>${escapeHTML(message)}</p>`,
+        body: `<p>${window.escapeHTML(message)}</p>`,
         danger: opts.danger,
         primaryLabel: opts.primaryLabel || 'Confirm',
         secondaryLabel: opts.secondaryLabel || 'Cancel',
@@ -165,7 +165,7 @@ const Modal = (() => {
     }[opts.type || 'info'];
     t.className = `fixed bottom-4 right-4 ${color} text-white px-4 py-2 rounded shadow-lg z-[11000] text-sm flex items-center gap-2`;
     const icon = { success: '✓', error: '✕', warn: '!', info: 'i' }[opts.type || 'info'];
-    t.innerHTML = `<span class="font-bold">${icon}</span><span>${escapeHTML(message)}</span>`;
+    t.innerHTML = `<span class="font-bold">${icon}</span><span>${window.escapeHTML(message)}</span>`;
     document.body.appendChild(t);
     setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity 0.3s'; setTimeout(() => t.remove(), 300); }, opts.durationMs || 3000);
   }
@@ -173,9 +173,9 @@ const Modal = (() => {
   function list(opts) {
     return new Promise((resolve) => {
       const items = (opts.items || []).map((it, i) => `
-        <button data-id="${escapeHTML(String(it.id || i))}" class="w-full text-left px-3 py-2 rounded hover:bg-sky-50 border border-slate-200 mb-1 flex items-center justify-between">
-          <span>${escapeHTML(it.label)}</span>
-          ${it.badge ? `<span class="text-xs text-slate-500">${escapeHTML(it.badge)}</span>` : ''}
+        <button data-id="${window.escapeHTML(String(it.id || i))}" class="w-full text-left px-3 py-2 rounded hover:bg-sky-50 border border-slate-200 mb-1 flex items-center justify-between">
+          <span>${window.escapeHTML(it.label)}</span>
+          ${it.badge ? `<span class="text-xs text-slate-500">${window.escapeHTML(it.badge)}</span>` : ''}
         </button>
       `).join('');
 
@@ -184,7 +184,7 @@ const Modal = (() => {
       wrap.innerHTML = `
         <div class="bg-white rounded-lg shadow-2xl w-full max-w-md max-h-[80vh] overflow-y-auto">
           <div class="flex items-center justify-between px-5 py-3 border-b border-slate-200">
-            <h3 class="text-lg font-semibold text-slate-900">${escapeHTML(opts.title || 'Select')}</h3>
+            <h3 class="text-lg font-semibold text-slate-900">${window.escapeHTML(opts.title || 'Select')}</h3>
             <button data-picker="cancel" class="text-slate-400 hover:text-slate-700 text-2xl leading-none">×</button>
           </div>
           <div class="px-2 py-2">${items || '<p class="text-sm text-slate-500 px-3 py-2">No items</p>'}</div>
@@ -211,8 +211,8 @@ const Modal = (() => {
       wrap.className = 'fixed inset-0 z-[10000] flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm';
       wrap.innerHTML = `
         <div class="bg-white rounded-lg shadow-2xl w-full max-w-sm p-5 text-center">
-          <h3 class="text-lg font-semibold text-slate-900 mb-2">${escapeHTML(opts.title || 'Processing')}</h3>
-          <p class="text-sm text-slate-600 mb-3">${escapeHTML(opts.message || '')}</p>
+          <h3 class="text-lg font-semibold text-slate-900 mb-2">${window.escapeHTML(opts.title || 'Processing')}</h3>
+          <p class="text-sm text-slate-600 mb-3">${window.escapeHTML(opts.message || '')}</p>
           <div class="w-full h-2 bg-slate-200 rounded overflow-hidden"><div data-progress class="h-2 bg-sky-600" style="width:0%"></div></div>
           <p data-status class="text-xs text-slate-500 mt-2">Starting...</p>
         </div>

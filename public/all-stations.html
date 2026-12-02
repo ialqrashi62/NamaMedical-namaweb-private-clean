@@ -35,6 +35,7 @@
     </div>
   </div>
 
+  <script src="/js/global-utils.js?v=20261201_1"></script>
   <script src="/js/modal.js?v=20260801_2"></script>
   <script src="/js/station-snippets.js?v=20260801_1"></script>
   <script src="/js/station-builder.js?v=20260801_1"></script>
@@ -107,7 +108,7 @@
       const iframe = document.getElementById('viewerFrame');
       const doc = iframe.contentDocument || iframe.contentWindow.document;
       doc.open();
-      doc.write('<!doctype html><html><head><link rel="stylesheet" href="/css/tailwind-compiled.css"><script src="https://cdn.tailwindcss.com"></script></head><body class="bg-slate-50">' + station.render() + '<script src="/js/modal.js?v=20260801_2"></script><\/script></body></html>');
+      doc.write('<!doctype html><html><head><link rel="stylesheet" href="/css/tailwind-compiled.css"><script src="https://cdn.tailwindcss.com"><\/script></head><body class="bg-slate-50">' + station.render() + '<script src="/js/modal.js?v=20260801_2"><\/script><\/script></body></html>');
       doc.close();
       document.getElementById('viewer').style.display = 'block';
       document.getElementById('viewer').scrollIntoView({ behavior: 'smooth' });

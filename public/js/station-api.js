@@ -4,18 +4,7 @@
 // inventing new routes.
 
 const StationAPI = (() => {
-  function escapeHTML(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '&gt;': '&gt;', '"': '&quot;' }[c])); }
-
-  function getHeaders() {
-    const t = (window.NAMAMEDICAL && window.NAMAMEDICAL.TENANT_ID) || (sessionStorage.getItem('tenantId') || 'demo');
-    const token = (window.NAMAMEDICAL && window.NAMAMEDICAL.CSRF_TOKEN) || '';
-    return {
-      'Content-Type': 'application/json',
-      'X-Tenant-Id': t,
-      'X-CSRF-Token': token,
-    };
-  }
-
+  // escapeHTML comes from js/global-utils.js (window.escapeHTML).
   async function call(method, url, body) {
     const opts = { method, headers: getHeaders(), credentials: 'same-origin' };
     if (body && method !== 'GET') opts.body = JSON.stringify(body);

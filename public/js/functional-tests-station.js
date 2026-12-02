@@ -12,8 +12,8 @@ const FunctionalTestsStation = {
   <header class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-slate-800">${tr('Functional Tests Command Center', 'مركز قيادة الفحوصات الوظيفية')}</h1>
     <div class="flex gap-2">
-      <button onclick="FunctionalTestsStation.openECG()" class="stitch-btn-primary px-4 py-2 bg-cyan-700 text-white rounded-lg shadow-sm hover:bg-cyan-800"<button aria-label="${tr('New ECG', 'تخطيط قلب جديد')}" type="button" onclick="FunctionalTestsStation.openECG()" class="stitch-btn-primary px-4 py-2 bg-cyan-700 text-white rounded-lg shadow-sm hover:bg-cyan-800">${tr('New ECG', 'تخطيط قلب جديد')}</button>
-      <button onclick="FunctionalTestsStation.openPFT()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100"<button aria-label="${tr('New PFT', 'وظائف رئة')}" type="button" onclick="FunctionalTestsStation.openPFT()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('New PFT', 'وظائف رئة')}</button>
+      <button aria-label="${tr('New ECG', 'تخطيط قلب جديد')}" type="button" onclick="FunctionalTestsStation.openECG()" class="stitch-btn-primary px-4 py-2 bg-cyan-700 text-white rounded-lg shadow-sm hover:bg-cyan-800">${tr('New ECG', 'تخطيط قلب جديد')}</button>
+      <button aria-label="${tr('New PFT', 'وظائف رئة')}" type="button" onclick="FunctionalTestsStation.openPFT()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('New PFT', 'وظائف رئة')}</button>
     </div>
   </header>
   <div class="grid grid-cols-12 gap-6">
@@ -33,7 +33,7 @@ const FunctionalTestsStation = {
     <div class="col-span-6 space-y-6">
       <div class="stitch-card p-6 bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px]">
         <div class="flex border-b border-slate-200 mb-6">
-          <button class="px-4 py-2 border-b-2 border-cyan-700 text-cyan-700 font-medium"<button aria-label="${tr('Waveform + Report', 'الموجة + التقرير')}" type="button" class="px-4 py-2 border-b-2 border-cyan-700 text-cyan-700 font-medium">${tr('Waveform + Report', 'الموجة + التقرير')}</button>
+          <button aria-label="${tr('Waveform + Report', 'الموجة + التقرير')}" type="button" class="px-4 py-2 border-b-2 border-cyan-700 text-cyan-700 font-medium">${tr('Waveform + Report', 'الموجة + التقرير')}</button>
         </div>
         <div id="functional-workspace" class="space-y-4">
           <div class="aspect-video bg-slate-900 rounded-lg flex items-center justify-center text-slate-400 text-sm">

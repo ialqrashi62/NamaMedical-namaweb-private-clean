@@ -19,6 +19,22 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  // ===== Availability gate =====
+  // The /api/super-admin routes exist only when SUPER_ADMIN_ENABLED=true.
+  // When the platform feature is off the page must say so, not fire a wall
+  // of 404s at the API and leave the operator guessing.
+  function disabledNotice() {
+    var panels = document.querySelectorAll('.sa-panel');
+    for (var i = 0; i < panels.length; i++) panels[i].hidden = true;
+    var tabs = document.getElementById('sa-tabs');
+    if (tabs) tabs.hidden = true;
+    var main = document.querySelector('.sa-main');
+    if (!main) return;
+    var box = document.createElement('div');
+    box.className = 'sa-state sa-error';
+    box.textContent = `مركز التحكّم بالمستأجرين غير مُفعّل على هذا التثبيت. لتفعيله اضبط SUPER_ADMIN_ENABLED=true في ملف البيئة ثم أعد تشغيل التطبيق.`;
+    main.appendChild(box);
+  }
   function state(msg, isError) {
     var el = $('sa-state');
     if (!msg) { el.hidden = true; el.textContent = ''; el.className = 'sa-state'; return; }
@@ -54,6 +70,7 @@
   }
 
   function load() {
+    if (window.__saDisabled) return;
     state('جارٍ التحميل…');
     $('sa-detail').hidden = true;
     var qs = new URLSearchParams();
@@ -115,6 +132,7 @@
   }
 
   function loadStats() {
+    if (window.__saDisabled) return;
     safeFetch(API + '/stats')
       .then(function (r) { if (!r.ok) throw new Error('تعذّر تحميل الإحصائيات'); return r.json(); })
       .then(function (data) {
@@ -188,5 +206,15 @@
       document.dispatchEvent(new CustomEvent('sa-tab', { detail: { tab: tab } }));
     });
   }
-  loadStats();
+  // Ask the server whether the platform feature is enabled before
+  // loading anything, so a disabled install shows one clear message
+  // instead of a wall of failed requests.
+  fetch('/api/super-admin/status', { credentials: 'same-origin' })
+    .then(function (r) { return r.ok ? r.json() : { enabled: false }; })
+    .catch(function () { return { enabled: false }; })
+    .then(function (status) {
+      if (status && status.enabled) { loadStats(); return; }
+      window.__saDisabled = true;
+      disabledNotice();
+    });
 })();

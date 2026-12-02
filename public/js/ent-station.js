@@ -12,8 +12,8 @@ const ENTStation = {
   <header class="flex justify-between items-center mb-6">
     <h1 class="text-2xl font-bold text-slate-800">${tr('ENT Command Center', 'مركز قيادة الأنف والأذن والحنجرة')}</h1>
     <div class="flex gap-2">
-      <button onclick="ENTStation.openAudiogram()" class="stitch-btn-primary px-4 py-2 bg-orange-600 text-white rounded-lg shadow-sm hover:bg-orange-700"<button aria-label="${tr('Log Audiogram', 'تسجيل قياس سمع')}" type="button" onclick="ENTStation.openAudiogram()" class="stitch-btn-primary px-4 py-2 bg-orange-600 text-white rounded-lg shadow-sm hover:bg-orange-700">${tr('Log Audiogram', 'تسجيل قياس سمع')}</button>
-      <button onclick="ENTStation.openSinus()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100"<button aria-label="${tr('Sinus Procedure', 'إجراء جيوب أنفية')}" type="button" onclick="ENTStation.openSinus()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('Sinus Procedure', 'إجراء جيوب أنفية')}</button>
+      <button aria-label="${tr('Log Audiogram', 'تسجيل قياس سمع')}" type="button" onclick="ENTStation.openAudiogram()" class="stitch-btn-primary px-4 py-2 bg-orange-600 text-white rounded-lg shadow-sm hover:bg-orange-700">${tr('Log Audiogram', 'تسجيل قياس سمع')}</button>
+      <button aria-label="${tr('Sinus Procedure', 'إجراء جيوب أنفية')}" type="button" onclick="ENTStation.openSinus()" class="stitch-btn-secondary px-4 py-2 bg-white border border-slate-300 text-slate-700 rounded-lg shadow-sm hover:bg-slate-100">${tr('Sinus Procedure', 'إجراء جيوب أنفية')}</button>
     </div>
   </header>
   <div class="grid grid-cols-12 gap-6">
@@ -35,9 +35,9 @@ const ENTStation = {
     <div class="col-span-6 space-y-6">
       <div class="stitch-card p-6 bg-white rounded-xl shadow-sm border border-slate-200 min-h-[500px]">
         <div class="flex border-b border-slate-200 mb-6">
-          <button class="px-4 py-2 border-b-2 border-orange-600 text-orange-600 font-medium"<button aria-label="${tr('Audiogram', 'قياس السمع')}" type="button" class="px-4 py-2 border-b-2 border-orange-600 text-orange-600 font-medium">${tr('Audiogram', 'قياس السمع')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Sinus View', 'منظر الجيوب')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Sinus View', 'منظر الجيوب')}</button>
-          <button class="px-4 py-2 text-slate-500 hover:text-slate-800"<button aria-label="${tr('Implant Map', 'خريطة الزرعة')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Implant Map', 'خريطة الزرعة')}</button>
+          <button aria-label="${tr('Audiogram', 'قياس السمع')}" type="button" class="px-4 py-2 border-b-2 border-orange-600 text-orange-600 font-medium">${tr('Audiogram', 'قياس السمع')}</button>
+          <button aria-label="${tr('Sinus View', 'منظر الجيوب')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Sinus View', 'منظر الجيوب')}</button>
+          <button aria-label="${tr('Implant Map', 'خريطة الزرعة')}" type="button" class="px-4 py-2 text-slate-500 hover:text-slate-800">${tr('Implant Map', 'خريطة الزرعة')}</button>
         </div>
         <div id="ent-workspace" class="space-y-4">
           <div class="p-8 text-center text-slate-400 border-2 border-dashed border-slate-200 rounded-xl">${tr('No active session. Open Audiogram to begin.', 'لا توجد جلسة نشطة. افتح قياس السمع للبدء.')}</div>

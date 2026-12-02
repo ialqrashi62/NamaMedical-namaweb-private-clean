@@ -133,7 +133,25 @@ wave37.setGlobalApp(app);
 const PORT = process.env.PORT || 3000;
 
 // Security Middleware
-app.use(helmet({ contentSecurityPolicy: false }));
+// Security Middleware
+// hsts is disabled here because this deployment serves plain HTTP; a browser
+// that stores HSTS would then refuse every later plain-HTTP visit.
+// Re-enable it (hsts: { maxAge: 31536000, includeSubDomains: true }) as
+// soon as TLS terminates in front of the app.
+// Security Middleware
+// hsts / crossOriginOpenerPolicy / originAgentCluster are disabled here
+// because this deployment serves plain HTTP:
+//   - HSTS over HTTP tells the browser to use HTTPS from then on, and this
+//     host does not serve HTTPS, so later visits would fail silently;
+//   - COOP and Origin-Agent-Cluster are ignored by the browser on an
+//     untrusted (non-HTTPS) origin, so they only emit a console error.
+// Re-enable all three as soon as TLS terminates in front of the app.
+app.use(helmet({
+    contentSecurityPolicy: false,
+    hsts: false,
+    crossOriginOpenerPolicy: false,
+    originAgentCluster: false,
+}));
 
 // ===== Gate 3: HTTP perimeter hardening (CODE-ONLY; activates on next PM2 restart) =====
 // CORS allowlist: the SPA is same-origin and needs NO cross-origin CORS. Same-origin requests
@@ -15150,7 +15168,7 @@ async function startServer() {
         // Wave 42: install process lifecycle handlers (unhandledRejection,
         // uncaughtException, SIGTERM, SIGINT). Captures the http server below
         // so graceful shutdown can close it. Idempotent — safe to call once.
-        const _server = app.listen(PORT, () => {
+        const _server = app.listen(PORT, process.env.HOST || '0.0.0.0', () => {
             console.log(`\n  ✅ jumanaMedical Web is running!`);
             console.log(`  🌐 Open: http://localhost:${PORT}`);
             console.log(`  📦 Database: PostgreSQL (nama_medical_web)\n`);
@@ -18398,6 +18416,16 @@ mountOrderRoutes(app, { pool, requireAuth, requireTenantScope, getRequestTenantC
 // ===== SaaS Batch 1: Tenant Control Center / Super Admin (additive, flag-gated) =====
 // Inert unless SUPER_ADMIN_ENABLED=true. Identity = ENV allowlist SUPER_ADMIN_USERS (platform grant,
 // NOT a tenant role) -> no privilege escalation. Per-tenant stats read inside that tenant's RLS context.
+// ===== Super Admin availability probe (public, no secrets) =====
+// The /api/super-admin routes are mounted only when SUPER_ADMIN_ENABLED=true,
+// so a disabled deployment answers 404 for every one of them. This endpoint
+// lets the control-centre page say "the feature is off" instead of showing
+// a wall of failed requests. It exposes only the flag — no tenant data.
+app.get('/api/super-admin/status', (req, res) => {
+    res.json({
+        enabled: process.env.SUPER_ADMIN_ENABLED === 'true',
+    });
+});
 if (process.env.SUPER_ADMIN_ENABLED === 'true') {
     const { makeSuperAdminRouter } = require('./super_admin');
     // Unified outer guard (Batch 2): the shared requireSuperAdmin enforces the SAME env-allowlist identity
@@ -26389,6 +26417,14 @@ app.get('/api/security/errors', requireAuth, async (req, res) => {
 // ===== SPA CATCH-ALL (must be LAST route) =====
 app.get('*', (req, res) => {
     if (req.path.startsWith('/api/')) return res.status(404).json({ error: 'Not found' });
+    // A request for a static asset that does not exist must NOT be answered
+    // with the SPA shell: the browser would receive HTML under a .js/.css
+    // name and refuse to execute it ("MIME type text/html is not executable"),
+    // which silently breaks the page that asked for it.
+    const STATIC_ASSET_RE = /\.(js|mjs|cjs|css|map|json|svg|png|jpe?g|gif|webp|avif|ico|woff2?|ttf|eot|mp4|webm|wasm|pdf|txt|xml)$/i;
+    if (STATIC_ASSET_RE.test(req.path)) {
+        return res.status(404).json({ error: 'Not found', path: req.path });
+    }
     res.sendFile(path.join(__dirname, 'public', 'index.html'));
 });
 

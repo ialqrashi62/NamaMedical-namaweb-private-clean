@@ -3,7 +3,8 @@
 // Used by the new PCC pipeline or for one-off stations.
 
 const StationBuilder = (() => {
-  function escapeHTML(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+// escapeHTML is provided by js/global-utils.js as window.escapeHTML.
+  function _escapeHTMLLocal(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
 
   function buildStation({ dept, lang = 'en-US', tenant = 'demo', api }) {
     const snippet = (window.STATION_SNIPPETS || {})[dept];
@@ -12,17 +13,17 @@ const StationBuilder = (() => {
     const title = lang === 'ar-SA' ? (snippet.titleAr || snippet.title) : snippet.title;
 
     const sections = (snippet.sections || []).map((s) => `
-      <section data-section="${escapeHTML(s)}" class="bg-white rounded-lg shadow p-4 mb-3">
-        <h3 class="text-md font-semibold mb-2 text-slate-700">${escapeHTML(s.replace(/[_-]/g, ' '))}</h3>
-        <div data-section-body="${escapeHTML(s)}" class="text-sm text-slate-500">
+      <section data-section="${window.escapeHTML(s)}" class="bg-white rounded-lg shadow p-4 mb-3">
+        <h3 class="text-md font-semibold mb-2 text-slate-700">${window.escapeHTML(s.replace(/[_-]/g, ' '))}</h3>
+        <div data-section-body="${window.escapeHTML(s)}" class="text-sm text-slate-500">
           <em>Click a button below to capture data for this section.</em>
         </div>
       </section>
     `).join('');
 
     const forms = (snippet.forms || []).map((f) => `
-      <button data-form="${escapeHTML(f.name)}" class="px-3 py-2 text-sm bg-sky-50 text-sky-700 border border-sky-200 rounded hover:bg-sky-100">
-        + ${escapeHTML(f.label || f.name)}
+      <button data-form="${window.escapeHTML(f.name)}" class="px-3 py-2 text-sm bg-sky-50 text-sky-700 border border-sky-200 rounded hover:bg-sky-100">
+        + ${window.escapeHTML(f.label || f.name)}
       </button>
     `).join('');
 
@@ -36,7 +37,7 @@ const StationBuilder = (() => {
       <div class="bg-white rounded-lg shadow p-4 mb-4">
         <h3 class="text-sm font-semibold text-slate-700 mb-2">Specialized Panels</h3>
         <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-          ${panels.map((p) => `<div class="text-xs bg-indigo-50 text-indigo-700 rounded px-2 py-1.5 border border-indigo-200">${escapeHTML(p)}</div>`).join('')}
+          ${panels.map((p) => `<div class="text-xs bg-indigo-50 text-indigo-700 rounded px-2 py-1.5 border border-indigo-200">${window.escapeHTML(p)}</div>`).join('')}
         </div>
       </div>
     ` : '';
@@ -45,7 +46,7 @@ const StationBuilder = (() => {
       <div class="bg-white rounded-lg shadow p-4 mb-4">
         <h3 class="text-sm font-semibold text-slate-700 mb-2">Quick Shortcuts</h3>
         <div class="flex flex-wrap gap-2">
-          ${shortcuts.map((s) => `<button data-shortcut="${escapeHTML(s)}" class="text-xs px-2 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded hover:bg-amber-100">⚡ ${escapeHTML(s)}</button>`).join('')}
+          ${shortcuts.map((s) => `<button data-shortcut="${window.escapeHTML(s)}" class="text-xs px-2 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded hover:bg-amber-100">⚡ ${window.escapeHTML(s)}</button>`).join('')}
         </div>
       </div>
     ` : '';
@@ -54,7 +55,7 @@ const StationBuilder = (() => {
       <div class="bg-white rounded-lg shadow p-4 mb-4">
         <h3 class="text-sm font-semibold text-slate-700 mb-2">Clinical Scores</h3>
         <div class="flex flex-wrap gap-2">
-          ${scores.map((s) => `<button data-score="${escapeHTML(s)}" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded hover:bg-emerald-100">📊 ${escapeHTML(s)}</button>`).join('')}
+          ${scores.map((s) => `<button data-score="${window.escapeHTML(s)}" class="text-xs px-2 py-1 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded hover:bg-emerald-100">📊 ${window.escapeHTML(s)}</button>`).join('')}
         </div>
       </div>
     ` : '';
@@ -63,10 +64,10 @@ const StationBuilder = (() => {
       <div dir="${rtl ? 'rtl' : 'ltr'}" class="p-4 bg-slate-50 min-h-screen">
         <header class="bg-white rounded-lg shadow p-4 mb-4 flex items-center justify-between">
           <div>
-            <h1 class="text-2xl font-bold text-slate-900">${escapeHTML(title)}</h1>
-            <p class="text-sm text-slate-500">${escapeHTML(dept)} · ${escapeHTML(tenant)} · ${escapeHTML(lang)}</p>
+            <h1 class="text-2xl font-bold text-slate-900">${window.escapeHTML(title)}</h1>
+            <p class="text-sm text-slate-500">${window.escapeHTML(dept)} · ${window.escapeHTML(tenant)} · ${window.escapeHTML(lang)}</p>
           </div>
-          <div class="text-sm text-slate-500">API: <code>${escapeHTML(api || snippet.api || '')}</code></div>
+          <div class="text-sm text-slate-500">API: <code>${window.escapeHTML(api || snippet.api || '')}</code></div>
         </header>
         ${panelsHtml}
         <div class="flex flex-wrap gap-2 mb-4">${forms}</div>
