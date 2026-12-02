@@ -17,7 +17,7 @@ const express = require('express');
 const RouteGuards = require('../lib/route-guards');
 const DR = require('../lib/dr/regions');
 const ReplicationManager = require('../lib/dr/replication');
-const failoverModule = require('../lib/dr/failover');
+const failoverModule = require('../lib/dr/Failover');
 // failover.js's IIFE returns a factory; class is on .FailoverController.
 const FailoverController = failoverModule.FailoverController || failoverModule;
 
